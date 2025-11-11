@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XRY AI Images - Professional AI Image Generation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --animation-speed-slow: 2s;
+        --animation-speed-normal: 1s;
+        --animation-speed-fast: 0.5s;
+      }
+      
+      /* --- KEYFRAMES --- */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @keyframes background-pan {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      @keyframes shimmer {
+        100% { transform: translateX(100%); }
+      }
+
+      @keyframes elegant-spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* --- ANIMATION UTILITIES --- */
+      .animate-fade-in {
+        animation: fadeIn var(--animation-speed-fast) ease-out forwards;
+      }
+      
+      /* --- CUSTOM STYLES --- */
+      .aurora-background {
+        background: radial-gradient(ellipse at 25% 25%, #5855e920, transparent 50%), 
+                    radial-gradient(ellipse at 75% 75%, #a855f720, transparent 50%);
+        animation: background-pan 20s infinite linear;
+      }
+
+      .dark .aurora-background {
+        background: radial-gradient(ellipse at 25% 25%, #5855e930, transparent 50%), 
+                    radial-gradient(ellipse at 75% 75%, #a855f730, transparent 50%);
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .dark .glass-card {
+        background: rgba(17, 24, 39, 0.5);
+      }
+      
+      .shimmer-bg {
+        position: relative;
+        overflow: hidden;
+        background-color: #e2e8f0;
+      }
+      .dark .shimmer-bg {
+        background-color: #374151;
+      }
+      .shimmer-bg::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        animation: shimmer 1.5s infinite;
+      }
+       .dark .shimmer-bg::after {
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      }
+
+      .elegant-loader {
+        width: 48px;
+        height: 48px;
+        border: 2px solid #a78bfa;
+        border-radius: 50%;
+        display: inline-block;
+        position: relative;
+        box-sizing: border-box;
+        animation: elegant-spin 1s linear infinite;
+      }
+      .elegant-loader::after {
+        content: '';  
+        box-sizing: border-box;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid;
+        border-color: #6d28d9 transparent;
+      }
+
+    </style>
+    <script>
+      // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.553.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-white dark:bg-black text-gray-900 dark:text-gray-100 antialiased transition-colors duration-500">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
